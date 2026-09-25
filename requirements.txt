@@ -1,0 +1,43 @@
+# Trend-to-Stock Analyzer Pro v3.0
+# Complete dependency list
+
+# Core Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Financial Data
+yfinance>=0.2.31
+
+# Google Trends (optional - can be rate limited)
+pytrends>=4.9.2
+
+# Text Matching & Processing
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.21.0
+
+# Web & RSS Feeds
+feedparser>=6.0.10
+requests>=2.31.0
+
+# AI/LLM Integration
+openai>=1.0.0              # For GPT-4 integration
+anthropic>=0.18.0          # For Claude integration
+
+# Document Generation
+python-docx>=1.1.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Optional: Advanced AI (for offline processing)
+# Uncomment if you want to use local Hugging Face models
+# transformers>=4.35.0
+# torch>=2.0.0
+
+# Optional: Advanced NLP (for enhanced sentiment)
+# nltk>=3.8.0
+# textblob>=0.17.0
+
+# Development
+python-dotenv>=1.0.0       # For environment variable management
