@@ -85,6 +85,10 @@ class Config:
     ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
     TWITTER_BEARER_TOKEN = os.getenv("TWITTER_BEARER_TOKEN", "")
     
+    # Models (override in .env when a provider retires one)
+    OPENAI_MODEL = os.getenv("OPENAI_MODEL") or "gpt-6.1-terra"
+    ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL") or "claude-sonnet-5-6"
+    
     # Rate Limits (per hour)
     PERPLEXITY_RATE_LIMIT = 100  # Adjust based on your plan
     OPENAI_RATE_LIMIT = 500
@@ -496,10 +500,10 @@ class OpenAIResearch(AIResearchProvider):
         self.client = None
         if OPENAI_AVAILABLE and self.api_key:
             self.client = OpenAI(api_key=self.api_key)
-        self.model = "gpt-4-turbo-preview"
+        self.model = Config.OPENAI_MODEL
         self.logger = logging.getLogger(__name__)
         
-    def _chat(self, messages: List[Dict], temperature: float = 0.3) -> str:
+    def _chat(self, messages: List[Dict]) -> str:
         """Make chat completion request"""
         if not self.client:
             return "OpenAI not configured"
@@ -508,10 +512,9 @@ class OpenAIResearch(AIResearchProvider):
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=temperature,
-                max_tokens=2000
+                max_completion_tokens=16000  # includes reasoning tokens
             )
-            return response.choices[0].message.content
+            return response.choices[0].message.content or ""
         except Exception as e:
             self.logger.error(f"OpenAI error: {e}")
             return f"Error: {e}"
@@ -565,7 +568,7 @@ class AnthropicResearch(AIResearchProvider):
         self.client = None
         if ANTHROPIC_AVAILABLE and self.api_key:
             self.client = anthropic.Anthropic(api_key=self.api_key)
-        self.model = "claude-3-5-sonnet-20241022"
+        self.model = Config.ANTHROPIC_MODEL
         self.logger = logging.getLogger(__name__)
         
     def _chat(self, prompt: str, system: str = "") -> str:
@@ -576,11 +579,14 @@ class AnthropicResearch(AIResearchProvider):
         try:
             message = self.client.messages.create(
                 model=self.model,
-                max_tokens=2000,
+                max_tokens=16000,  # includes thinking tokens
                 system=system or "You are a senior financial analyst.",
                 messages=[{"role": "user", "content": prompt}]
             )
-            return message.content[0].text
+            if message.stop_reason == "refusal":
+                return "Error: the model declined this request"
+            # Thinking blocks can come first, so pick out the text blocks
+            return "".join(b.text for b in message.content if b.type == "text")
         except Exception as e:
             self.logger.error(f"Anthropic error: {e}")
             return f"Error: {e}"
@@ -1362,7 +1368,7 @@ class TrendAnalyzerPro:
             
             # Fintech
             ("PYPL", "PayPal Holdings Inc.", "Financial Services", "Payments", 70, "PayPal, Venmo"),
-            ("SQ", "Block Inc.", "Technology", "Fintech", 45, "Square, Cash App"),
+            ("XYZ", "Block Inc.", "Technology", "Fintech", 45, "Square, Cash App"),
             ("COIN", "Coinbase Global Inc.", "Financial Services", "Crypto", 45, "Crypto exchange"),
             ("V", "Visa Inc.", "Financial Services", "Payments", 550, "Payments"),
             ("MA", "Mastercard Inc.", "Financial Services", "Payments", 420, "Payments"),
@@ -1416,7 +1422,7 @@ class TrendAnalyzerPro:
             ("Netflix", "NFLX", 0.95), ("Roblox", "RBLX", 0.95),
             ("Uber", "UBER", 0.95), ("Uber Eats", "UBER", 0.88),
             ("bitcoin", "COIN", 0.80), ("crypto", "COIN", 0.75),
-            ("Venmo", "PYPL", 0.88), ("Cash App", "SQ", 0.90),
+            ("Venmo", "PYPL", 0.88), ("Cash App", "XYZ", 0.90),
         ]
         
         for product, ticker, conf in products:
@@ -1438,12 +1444,12 @@ class TrendAnalyzerPro:
             'streaming': ['NFLX', 'DIS', 'AMZN'],
             'social media': ['META', 'SNAP', 'PINS', 'RDDT'],
             'gaming': ['RBLX', 'EA', 'TTWO', 'MSFT', 'NVDA'],
-            'cryptocurrency': ['COIN', 'SQ'],
+            'cryptocurrency': ['COIN', 'XYZ'],
             'weight loss': ['NVO', 'LLY'],
             'GLP-1': ['NVO', 'LLY'],
             'cloud': ['AMZN', 'MSFT', 'GOOGL', 'SNOW'],
             'cybersecurity': ['CRWD', 'ZS'],
-            'fintech': ['PYPL', 'SQ', 'COIN'],
+            'fintech': ['PYPL', 'XYZ', 'COIN'],
             'e-commerce': ['AMZN', 'SHOP', 'WMT'],
         }
         
