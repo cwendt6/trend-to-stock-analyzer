@@ -16,7 +16,7 @@ The analyzer finds a trending topic, maps it to public companies, pulls market d
 
 ### AI Research Integration
 - **Perplexity Pro API**: Real-time web research with citations
-- **OpenAI GPT-4**: Advanced analysis and thesis generation  
+- **OpenAI**: Advanced analysis and thesis generation  
 - **Anthropic Claude**: Nuanced financial analysis
 - **Fallback modes**: Works without any API keys (limited features)
 
@@ -61,8 +61,8 @@ The analyzer finds a trending topic, maps it to public companies, pulls market d
 
 ```bash
 # Clone and setup
-git clone https://github.com/yourusername/trend-stock-analyzer-pro.git
-cd trend-stock-analyzer-pro
+git clone https://github.com/cwendt6/trend-to-stock-analyzer.git
+cd trend-to-stock-analyzer
 
 # Create virtual environment
 python -m venv venv
@@ -91,7 +91,7 @@ Best for real-time research with web citations.
 **Pricing**: ~$0.005 per request, $20/month Pro subscription includes API credits
 
 ### OpenAI (Optional)
-For GPT-4 powered analysis.
+For OpenAI powered analysis.
 
 1. Go to [OpenAI Platform](https://platform.openai.com/api-keys)
 2. Create an API key
@@ -167,7 +167,7 @@ trend-stock-analyzer-pro/
 ├─────────────────────────────────────────────────────────────┤
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
 │  │  Perplexity  │  │   OpenAI    │  │  Anthropic   │      │
-│  │  Research    │  │   GPT-4     │  │   Claude     │      │
+│  │  Research    │  │   OpenAI    │  │   Claude     │      │
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 │         │                 │                 │               │
 │         └─────────────────┼─────────────────┘               │

@@ -61,13 +61,13 @@
    - Copy the key - it looks like: `sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
 
 4. **Check Available Models**
-   - Our system uses: `claude-3-5-sonnet-20241022`
-   - This is their best model for analysis
+   - Our system uses: `claude-sonnet-5-6`
+   - Set `ANTHROPIC_MODEL` in `.env` to use another one
 
 ### Pricing (Pay-per-use):
-- **Claude 3.5 Sonnet**:
-  - Input: $3 per million tokens (~$0.003 per 1000 tokens)
-  - Output: $15 per million tokens (~$0.015 per 1000 tokens)
+- **Claude Sonnet 5.6**:
+  - Input: $2 per million tokens (~$0.002 per 1000 tokens)
+  - Output: $10 per million tokens (~$0.01 per 1000 tokens)
 - **Typical Analysis**: ~$0.05-0.15 per trend
 - **Monthly Budget**: $20-50 for moderate use
 
@@ -105,7 +105,7 @@ ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
 # Optional: Twitter API (if you have it)
 TWITTER_BEARER_TOKEN=
 
-# Optional: OpenAI (if you prefer GPT-4)
+# Optional: OpenAI (if you prefer OpenAI)
 OPENAI_API_KEY=
 ```
 
